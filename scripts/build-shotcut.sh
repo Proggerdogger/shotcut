@@ -998,7 +998,7 @@ function set_globals {
   #####
   # x265
   PRECONFIG[13]="preconfig_x265"
-  CONFIG[13]="cmake -G Ninja -D CMAKE_INSTALL_PREFIX=$FINAL_INSTALL_DIR -DENABLE_CLI=OFF -D ENABLE_SHARED=ON -D EXTRA_LIB='x265_main10.a' -D LINKED_10BIT=ON -D EXTRA_LINK_FLAGS='-L.' $CMAKE_DEBUG_FLAG"
+  CONFIG[13]="cmake -G Ninja -D CMAKE_INSTALL_PREFIX=$FINAL_INSTALL_DIR -DENABLE_CLI=OFF -D ENABLE_SHARED=ON -D HIGH_BIT_DEPTH=OFF -D EXPORT_C_API=ON -D EXTRA_LIB='x265_main10.a' -D LINKED_10BIT=ON -D EXTRA_LINK_FLAGS='-L.' $CMAKE_DEBUG_FLAG"
   CFLAGS_[13]=$CFLAGS
   LDFLAGS_[13]=$LDFLAGS
   BUILD[13]="ninja -j $MAKEJ"
@@ -1265,7 +1265,7 @@ function preconfig_x265 {
   cmd cmake -G Ninja -D ENABLE_CLI=OFF -D ENABLE_SHARED=OFF -D EXPORT_C_API=OFF -D HIGH_BIT_DEPTH=ON $CMAKE_DEBUG_FLAG ../source
   cmd ninja -j$MAKEJ
   cd ../source
-  cmd ln -s ../10bit/libx265.a libx265_main10.a
+  cmd ln -sf ../10bit/libx265.a libx265_main10.a
 }
 
 function install_x265 {
